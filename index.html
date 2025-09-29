@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universidad del Rosario — Barra Superior</title>
+  <meta name="description" content="Réplica de la barra de opciones superior (Aspirantes, Egresados, etc.)." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ur-bg-start:#1f1a35;      
+      --ur-bg-end:#2a2e69;        
+      --ur-divider:#4a4e86;       
+      --ur-text:#ffffff;        
+      --ur-text-dim:#e6e8ff;      
+      --ur-hover:rgba(255,255,255,.08); 
+      --ur-height:44px;           
+      --container:1280px;        
+      --left-gap:80px;           
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fff}
+
+    .ur-utilitybar{
+      background: linear-gradient(90deg,var(--ur-bg-start),var(--ur-bg-end));
+      color:var(--ur-text);
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .ur-wrap{max-width:var(--container);margin:0 auto;display:flex;align-items:center;gap:0;padding-left:var(--left-gap);}
+    .ur-menu{list-style:none;display:flex;align-items:stretch;margin:0;padding:0}
+    .ur-menu li{display:flex}
+    .ur-menu a{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      padding:0 18px;min-width:118px;height:var(--ur-height);
+      color:var(--ur-text-dim);text-decoration:none;font-size:14px;font-weight:500;
+      border-right:1px solid var(--ur-divider);
+      position:relative
+    }
+    .ur-menu li:first-child a{border-left:1px solid var(--ur-divider)}
+    .ur-menu a:hover{background:var(--ur-hover);color:var(--ur-text)}
+
+    .ur-spacer{flex:1}
+    .ur-icons{display:flex;align-items:center;gap:10px;padding:0 10px}
+    .ur-iconbtn{
+      width:34px;height:34px;border-radius:50%;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:transparent;border:1.5px solid rgba(255,255,255,.8);
+      color:#fff;cursor:pointer;outline:none
+    }
+    .ur-iconbtn:hover{background:rgba(255,255,255,.12)}
+
+    .ur-a11y{
+      background:#ffffff;border-color:#ffffff;color:#2a2e69;
+      width:36px;height:36px;margin-left:6px
+    }
+    .ur-a11y:hover{background:#f5f7ff}
+
+    @media (max-width:1100px){
+      .ur-menu a{min-width:auto;padding:0 14px}
+    }
+    @media (max-width:900px){
+      .ur-wrap{overflow-x:auto}
+      .ur-menu{flex:0 0 auto}
+    }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  font-family: Arial, sans-serif;
+}
+.logo img {
+  height: 50px;   
+  display: block;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+.menu ul li {
+  position: relative;
+}
+.menu ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+.menu ul li a:hover {
+  color: #d0021b; 
+}
+.menu ul li a.financiacion {
+  border: 1px solid #d0021b;
+  padding: 5px 12px;
+  border-radius: 5px;
+  color: #d0021b;
+  font-weight: bold;
+}
+
+.menu ul li a.financiacion:hover {
+  background: #d0021b;
+  color: #fff;
+}
+.ur-utilitybar{
+  background: linear-gradient(90deg,var(--ur-bg-start),var(--ur-bg-end));
+  color:var(--ur-text);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  position: fixed;   
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; 
+}
+.header {
+  margin-top: var(--ur-height); 
+}
+.css-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1200px; 
+  margin: 0 auto;
+  height: 420px;   
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+.css-slider input { display: none; }
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.slide {
+  position: absolute;
+  inset: 0;                
+  opacity: 0;
+  transition: opacity 600ms ease;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  display: block;
+}
+#s1:checked ~ .slides .slide1,
+#s2:checked ~ .slides .slide2,
+#s3:checked ~ .slides .slide3 {
+  opacity: 1;
+  z-index: 2;
+}
+.arrows {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.arrows label {
+  pointer-events: auto;
+  display: none;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 22px;
+  user-select: none;
+}
+.arrows .prev { position: absolute; left: 12px; }
+.arrows .next { position: absolute; right: 12px; }
+
+#s1:checked ~ .arrows .prev1, #s1:checked ~ .arrows .next1,
+#s2:checked ~ .arrows .prev2, #s2:checked ~ .arrows .next2,
+#s3:checked ~ .arrows .prev3, #s3:checked ~ .arrows .next3 {
+  display: block;
+}
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display:flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255, 253, 253);
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+#s1:checked ~ .dots label[for="s1"],
+#s2:checked ~ .dots label[for="s2"],
+#s3:checked ~ .dots label[for="s3"] {
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06) inset;
+}
+.programas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  background: #f2f2f2;
+}
+
+.programa {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.programa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.programa:hover img {
+  transform: scale(1.05);
+}
+.programa .overlay {
+  position: absolute;
+  inset: 0; 
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 15px;
+  transition: opacity 0.4s ease;
+}
+
+.programa:hover .overlay {
+  opacity: 1;
+}
+.programa .overlay h3 {
+  color: #fff;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  border-left: 4px solid red;
+  padding-left: 8px;
+}
+@media (max-width: 900px) {
+  .css-slider { height: 320px; }
+  .arrows label { width: 40px; height: 40px; line-height: 40px; font-size:20px; }
+}
+
+@media (max-width: 480px) {
+  .css-slider { height: 220px; }
+  .arrows .prev { left: 6px; }
+  .arrows .next { right: 6px; }
+}
+.eventos {
+  width: 100%;
+  margin: 40px auto;
+  padding: 20px 0;
+  background: #f0f0f5;
+}
+
+.titulo-seccion {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #c8102e;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.contenedor-eventos {
+  display: flex;
+  gap: 20px;
+}
+
+.evento-principal {
+  flex: 2;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 15px;
+}
+
+.evento-principal img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.evento-info .categoria {
+  background: #c8102e;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.evento-info .fecha {
+  font-size: 13px;
+  margin: 5px 0;
+  color: #555;
+}
+
+.evento-info h3 {
+  font-size: 18px;
+  color: #c8102e;
+  margin: 8px 0;
+}
+
+.evento-info .descripcion {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: inline-block;
+  background: #c8102e;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.eventos-laterales {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.evento {
+  display: flex;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.evento img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.evento-detalle .categoria {
+  font-size: 11px;
+  color: #c8102e;
+  font-weight: bold;
+}
+
+.evento-detalle .fecha {
+  font-size: 12px;
+  color: #555;
+  margin: 3px 0;
+}
+
+.evento-detalle h4 {
+  font-size: 14px;
+  color: #c8102e;
+  margin: 0;
+}
+/* Sección Anuncio */
+.espacio-imagen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* Sección Eventos */
+.eventos {
+  padding: 40px;
+  background-color: #fff;
+}
+
+.eventos h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #c00;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.contenedor-eventos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.evento {
+  background: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.evento img {
+  width: 100%;
+  max-height: 300px; 
+  object-fit: cover;
+  display: block;
+}
+
+.evento .descripcion {
+  background: #fff;
+  padding: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
+}
+.espacio-imagen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.destino-urosario {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 50px auto;
+  max-width: 1200px;
+}
+
+.mapa img {
+  width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.info-destino {
+  flex: 1;
+}
+
+.info-destino h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.info-destino .icono {
+  color: red;
+  margin-right: 5px;
+}
+
+.info-destino p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.sedes {
+  list-style: none;
+  padding: 0;
+}
+
+.sedes li {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  background: #f9f9f9;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sedes li:hover {
+  background: #f1f1f1;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.footer {
+  background-color: #1c1232;
+  color: white;
+  padding: 40px 20px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #bbb;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #fcfcfc;
+}
+.logo-calidad {
+  width: 120px;
+  margin: 15px 0;
+}
+.redes a {
+  margin-right: 12px;
+  font-size: 20px;
+  color: white;
+  transition: color 0.3s;
+}
+.redes a:hover {
+  color: #fdfdfd;
+}
+.espacio-imagen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ur-footer {
+  background: #f9f9f9;
+  padding: 20px 40px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #333;
+  border-top: 1px solid #ddd;
+}
+
+.ur-footer a {
+  color: #15b1cc;
+  text-decoration: none;
+}
+.ur-footer a:hover {
+  text-decoration: underline;
+}
+
+.ur-footer .ur-links {
+  margin-top: 8px;
+  font-size: 13px;
+}
+  </style>
+</head>
+<body>
+  <nav class="ur-utilitybar" aria-label="Barra de opciones UR">
+    <div class="ur-wrap">
+      <ul class="ur-menu" role="menubar">
+        <li role="none"><a role="menuitem" href="#aspirantes">Aspirantes</a></li>
+        <li role="none"><a role="menuitem" href="#egresados">Egresados</a></li>
+        <li role="none"><a role="menuitem" href="#estudiantes">Estudiantes</a></li>
+        <li role="none"><a role="menuitem" href="#profesores">Profesores</a></li>
+        <li role="none"><a role="menuitem" href="#funcionarios">Funcionarios</a></li>
+        <li role="none"><a role="menuitem" href="#crai">CRAI</a></li>
+        <li role="none"><a role="menuitem" href="#siar">SIAR</a></li>
+        <li role="none"><a role="menuitem" href="#casa-ur">Casa UR</a></li>
+      </ul>
+
+      <div class="ur-spacer" aria-hidden="true"></div>
+
+      <div class="ur-icons">
+        <button class="ur-iconbtn" aria-label="Biblioteca / Recursos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 19a3 3 0 0 1 3-3h13" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 5h13v14H7a3 3 0 0 0-3 3V8a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+          </svg>
+        </button>
+        <button class="ur-iconbtn" aria-label="Correo institucional">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+            <path d="m3 6 9 7 9-7" stroke="currentColor" stroke-width="1.6" fill="none"/>
+          </svg>
+        </button>
+        <button class="ur-iconbtn" aria-label="Aplicaciones UR">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.2"/>
+            <circle cx="12" cy="6" r="2.2"/>
+            <circle cx="18" cy="6" r="2.2"/>
+            <circle cx="6" cy="12" r="2.2"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <circle cx="18" cy="12" r="2.2"/>
+            <circle cx="6" cy="18" r="2.2"/>
+            <circle cx="12" cy="18" r="2.2"/>
+            <circle cx="18" cy="18" r="2.2"/>
+          </svg>
+        </button>
+        <button class="ur-iconbtn ur-a11y" aria-label="Opciones de accesibilidad">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M5 9h14l-2 2h-3v8h-4v-8H7L5 9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+<header class="header">
+  <div class="logo">
+    <img src="imagenes/U Rosario.png" alt="Logo Universidad">
+  </div>
+  <nav class="menu">
+    <ul>
+      <li><a href="#">La Universidad</a></li>
+      <li><a href="#">Oferta académica</a></li>
+      <li><a href="#">UR internacional</a></li>
+      <li><a href="#">Bienestar</a></li>
+      <li><a href="#">Investigación</a></li>
+      <li><a href="#">Extensión y sociedad</a></li>
+      <li><a href="#" class="financiacion">Financiación</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="css-slider">
+  <input type="radio" name="css-slider" id="s1" checked>
+  <input type="radio" name="css-slider" id="s2">
+  <input type="radio" name="css-slider" id="s3">
+  <div class="slides">
+    <div class="slide slide1">
+      <img src="imagenes/SLIDE1.png" alt="Imagen 1">
+    </div>
+
+    <div class="slide slide2">
+      <img src="imagenes/SLIDE2.png" alt="Imagen 2">
+    </div>
+
+    <div class="slide slide3">
+      <img src="imagenes/SLIDE3.png" alt="Imagen 3">
+    </div>
+  </div>
+  <div class="arrows">
+    <label class="prev prev1" for="s3" aria-label="Anterior">&#10094;</label>
+    <label class="next next1" for="s2" aria-label="Siguiente">&#10095;</label>
+    <label class="prev prev2" for="s1" aria-label="Anterior">&#10094;</label>
+    <label class="next next2" for="s3" aria-label="Siguiente">&#10095;</label>
+    <label class="prev prev3" for="s2" aria-label="Anterior">&#10094;</label>
+    <label class="next next3" for="s1" aria-label="Siguiente">&#10095;</label>
+  </div>
+  <div class="dots">
+    <label for="s1" class="dot"></label>
+    <label for="s2" class="dot"></label>
+    <label for="s3" class="dot"></label>
+  </div>
+</div>
+<section class="programas">
+  <div class="programa">
+    <img src="imagenes/Pregrado.webp" alt="Pregrado">
+    <div class="overlay">
+      <h3>Programas de pregrado</h3>
+    </div>
+  </div>
+  <div class="programa">
+    <img src="imagenes/Posgrado.webp" alt="Posgrado">
+    <div class="overlay">
+      <h3>Programas de posgrado</h3>
+    </div>
+  </div>
+  <div class="programa">
+    <img src="imagenes/Educacion V.webp" alt="Educación Virtual">
+    <div class="overlay">
+      <h3>Educación Virtual</h3>
+    </div>
+  </div>
+  <div class="programa">
+    <img src="imagenes/Regiones.webp" alt="Programas en regiones">
+    <div class="overlay">
+      <h3>Programas en regiones</h3>
+    </div>
+  </div>
+  <div class="programa">
+    <img src="imagenes/Educacion continua.webp" alt="Educación continua">
+    <div class="overlay">
+      <h3>Educación continua</h3>
+    </div>
+  </div>
+  <div class="programa">
+    <img src="imagenes/Idiomas.webp" alt="Idiomas">
+    <div class="overlay">
+      <h3>Idiomas</h3>
+    </div>
+  </div>
+
+  <div class="programa">
+    <img src="imagenes/winter school.webp" alt="Winter School">
+    <div class="overlay">
+      <h3>Winter School</h3>
+    </div>
+  </div>
+</section>
+<section class="eventos">
+  <h2 class="titulo-seccion">EVENTOS</h2>
+  <div class="contenedor-eventos">    
+    <div class="evento-principal">
+      <img src="imagenes/Noticia1.jpg" alt="Evento principal">
+      <div class="evento-info">
+        <span class="categoria">Académico</span>
+        <p class="fecha">15 de septiembre, 2025</p>
+        <h3>Conoce y se parte de los procesos de gobierno universitario y la construccion de las descisiones mas relevantes para URosario</h3>
+        <p class="descripcion">Ser colegial de numero, ademas de ser la designacion mas importante para un rosarista, es tener el orgullo y la responsabilidad de ser parte del gobierno universitario y poder participar en la toma de decisiones institucionales mas relevantes.</p>
+        <a href="#" class="btn">VER MÁS EVENTOS</a>
+      </div>
+    </div>
+
+    <div class="eventos-laterales">
+      <div class="evento">
+        <img src="imagenes/Noticia 2.jpg" alt="Evento 1">
+        <div class="evento-detalle">
+          <span class="categoria">Cultural</span>
+          <p class="fecha">25 de septiembre, 2025</p>
+          <h4>URosario coorganizadora de la competencia internacional de Arbitraje.</h4>
+        </div>
+      </div>
+      <div class="evento">
+        <img src="imagenes/Noticia3.jpg" alt="Evento 2">
+        <div class="evento-detalle">
+          <span class="categoria">Deportivo</span>
+          <p class="fecha">24 de septiembre, 2025</p>
+          <h4>Crisis carcelaria en COlombia: radiografia del hacimiento en 2025.</h4>
+        </div>
+      </div>
+      <div class="evento">
+        <img src="imagenes/Noticia4.png" alt="Evento 3">
+        <div class="evento-detalle">
+          <span class="categoria">Académico</span>
+          <p class="fecha">22 de septiembre, 2025</p>
+          <h4>El programa de administracion de negocios internacionales obtiene la renovacion de la Acreditacion en Alta Calidad por 10 años.</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="espacio-imagen">
+  <img src="imagenes/Anuncio.png" alt="Tienda y Casa UR">
+</section>
+<section class="eventos">
+  <h2>EVENTOS</h2>
+  <div class="contenedor-eventos">
+    <div class="evento">
+      <img src="imagenes/Anuncios1.png" alt="Evento 1">
+      <div class="descripcion">
+        <h3>VII Congreso de Historia Intelectual de América Latina (CHIAL)</h3>
+      </div>
+    </div>
+    <div class="evento">
+      <img src="imagenes/Anuncios2.png" alt="Evento 2">
+      <div class="descripcion">
+        <h3>
+          What can the IR field teach us about the contemporary world? |
+          Crisis and Resilience of Latin American Regionalism: Neofunctionalist and English School Perspectives
+        </h3>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="espacio-imagen">
+  <img src="imagenes/Cifras.png" alt="Tienda y Casa UR">
+</section>
+<section class="destino-urosario">
+  <div class="mapa">
+    <img src="imagenes/Mapa.png" alt="Mapa Urosario">
+  </div>
+  <div class="info-destino">
+    <h2><span class="icono">📍</span> DESTINO UROSARIO</h2>
+    <p>
+      La Universidad del Rosario cuenta con 6 sedes multicampus en las que podrás encontrar
+      espacios innovadores para complementar tus actividades académicas.
+    </p>
+    <p>
+      Aquí tendrás la oportunidad de conocer la información más importante de cada una de
+      nuestras sedes.
+    </p>
+    <p><strong>Elige la sede de tu interés y descubre temas de cultura y transporte.</strong></p>
+    <ul class="sedes">
+      <li>Sede de Emprendimiento, Innovación y Creación</li>
+      <li>Sede Claustro</li>
+      <li>Sede Quinta de Mutis</li>
+      <li>GSB</li>
+      <li>Estación Experimental José Celestino Mutis</li>
+      <li>MISI Producciones</li>
+    </ul>
+  </div>
+</section>
+<footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Enlaces directos</h3>
+        <ul>
+          <li><a href="#">Aspirantes</a></li>
+          <li><a href="#">Familia</a></li>
+          <li><a href="#">Estudiantes</a></li>
+          <li><a href="#">Profesores</a></li>
+          <li><a href="#">Egresados</a></li>
+          <li><a href="#">Portafolio de becas, descuentos y apoyo financiero</a></li>
+          <li><a href="#">Casa UR</a></li>
+          <li><a href="#">CRAI</a></li>
+          <li><a href="#">Sedes</a></li>
+          <li><a href="#">Revista Nova et Vetera</a></li>
+          <li><a href="#">Directorio institucional</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Nuestros programas</h3>
+        <ul>
+          <li><a href="#">Pregrado</a></li>
+          <li><a href="#">Posgrado</a></li>
+          <li><a href="#">Educación Continua</a></li>
+          <li><a href="#">Idiomas</a></li>
+          <li><a href="#">Summer School</a></li>
+        </ul>
+        <h3>Servicios académicos</h3>
+        <ul>
+          <li><a href="#">Gestión de cuentas</a></li>
+          <li><a href="#">Correo electrónico</a></li>
+          <li><a href="#">SIAR</a></li>
+          <li><a href="#">Campus Virtual</a></li>
+          <li><a href="#">Registro y Control</a></li>
+          <li><a href="#">Servicios Virtuales</a></li>
+        </ul>
+        <h3>Normativas y políticas institucionales</h3>
+      </div>
+      <div class="footer-column">
+        <h3>Protección de datos</h3>
+        <ul>
+          <li><a href="#">Política de tratamiento de datos personales</a></li>
+          <li><a href="#">Solicitudes</a></li>
+          <li><a href="#">Aviso de privacidad</a></li>
+        </ul>
+
+        <h3>Documentos institucionales y legales</h3>
+        <ul>
+          <li><a href="#">Bienestar Universitario: Política y programas</a></li>
+          <li><a href="#">Constituciones, reformas y estatutos complementarios</a></li>
+          <li><a href="#">Derechos pecuniarios</a></li>
+          <li><a href="#">Otros reglamentos</a></li>
+          <li><a href="#">Reglamento académico de Posgrado</a></li>
+          <li><a href="#">Reglamento académico de Pregrado</a></li>
+          <li><a href="#">Reglamentos de Educación Continuada</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <img src="imagenes/Certificado.png" alt="Calidad URosario" class="logo-calidad">
+
+        <h3>Redes sociales</h3>
+        <div class="redes">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+<section class="espacio-imagen">
+  <img src="imagenes/Direccion.png" alt="Tienda y Casa UR">
+</section>
+<footer class="ur-footer">
+  <p>
+    Institución de educación superior sujeta a la inspección y vigilancia del Mineducación. | Personería Jurídica:
+    Resolución 58 del 16 de septiembre de 1895 expedida por el Ministerio de Gobierno. | Notificaciones judiciales en
+    <a href="mailto:juridica@urosario.edu.co">juridica@urosario.edu.co</a>
+  </p>
+  <p><strong>Transparencia y acceso a la información pública</strong></p>
+  <p class="ur-links">
+    <a href="#">Gobierno Universitario</a> |
+    <a href="#">Proyecto Educativo Institucional</a> |
+    <a href="#">Informe de Gestión</a> |
+    <a href="#">Boletín Estadístico</a> |
+    <a href="#">Régimen Tributario</a> |
+    <a href="#">Estados Financieros</a> |
+    <a href="#">Código de Ética</a>
+  </p>
+</footer>
+</body>
+</html>
